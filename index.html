@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glafabra Therapeutics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=block" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #d6e8f5;
+      color: #1a3a6b;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    :root {
+      --bg: #d6e8f5;
+      --navy: #1a3a6b;
+      --teal: #00b5c8;
+      --orange: #e05a2b;
+      --glass-bg: rgba(15, 35, 75, 0.70);
+      --glass-border: rgba(0, 181, 200, 0.15);
+    }
+    ul { list-style: none; }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 8%;
+      transition: background 0.35s, box-shadow 0.35s, padding 0.35s;
+    }
+    #navbar.scrolled {
+      background: var(--navy);
+      box-shadow: 0 2px 32px rgba(0,0,0,0.3);
+      padding: 12px 8%;
+    }
+    .nav-wordmark { display: flex; flex-direction: column; line-height: 1; gap: 3px; text-decoration: none; }
+    .wm-primary   { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.35rem; color: #fff; letter-spacing: 0.01em; }
+    .wm-secondary { font-family: 'DM Sans', sans-serif; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a { color: rgba(255,255,255,0.88); text-decoration: none; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal) !important; color: #fff !important;
+      padding: 9px 24px; border-radius: 50px; font-weight: 600;
+      box-shadow: 0 2px 12px rgba(0,181,200,0.3);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover { background: #009eb0 !important; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,181,200,0.45) !important; }
+    #hamburger {
+      display: none; background: none;
+      border: 1.5px solid rgba(255,255,255,0.4); border-radius: 6px;
+      color: #fff; font-size: 1.2rem; cursor: pointer; padding: 5px 10px; line-height: 1;
+      transition: border-color 0.2s;
+    }
+    #hamburger:hover { border-color: var(--teal); }
+    #mobile-nav {
+      display: none; flex-direction: column; position: fixed;
+      top: 76px; left: 0; right: 0;
+      background: var(--navy); z-index: 999;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease;
+      border-top: 1px solid var(--glass-border);
+    }
+    #mobile-nav.open { max-height: 360px; }
+    #mobile-nav a {
+      display: block; color: rgba(255,255,255,0.85); text-decoration: none;
+      font-size: 1rem; font-weight: 500; padding: 14px 8%;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.15s, color 0.15s;
+    }
+    #mobile-nav a:hover { background: rgba(0,181,200,0.1); color: var(--teal); }
+    #mobile-nav .nav-cta { margin: 16px 8%; display: inline-block; padding: 12px 24px; text-align: center; border-radius: 50px; border-bottom: none; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+      background: linear-gradient(135deg, #050f24 0%, #0a2a4a 45%, #0d3a60 70%, #051020 100%);
+      background-size: 300% 300%;
+      animation: hero-grad 9s ease infinite;
+    }
+    #hero.vanta-live { animation: none; background: #050f24; }
+    @keyframes hero-grad {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 5%; max-width: 820px; }
+    .hero-eyebrow {
+      display: inline-block; font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 22px;
+      border: 1px solid rgba(0,181,200,0.35); padding: 5px 14px; border-radius: 50px;
+    }
+    .hero-content h1 {
+      font-family: 'DM Serif Display', serif; font-weight: 400;
+      font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1;
+      letter-spacing: -0.01em; margin-bottom: 28px;
+      text-wrap: balance; overflow-wrap: break-word;
+    }
+    .h1-white { display: block; color: #fff; }
+    .h1-teal  { display: block; color: var(--teal); }
+    .hero-content p { font-family: 'DM Sans', sans-serif; font-size: clamp(1rem, 1.8vw, 1.12rem); color: rgba(255,255,255,0.8); max-width: 58%; margin: 0 auto 44px; line-height: 1.75; }
+    .hero-cta {
+      display: inline-block; font-family: 'DM Sans', sans-serif;
+      background: var(--teal); color: #fff; text-decoration: none;
+      padding: 16px 44px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.03em;
+      box-shadow: 0 4px 28px rgba(0,181,200,0.4);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-cta:hover { background: #009eb0; transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,181,200,0.55); }
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      z-index: 2; color: rgba(255,255,255,0.35); font-size: 1.4rem;
+      animation: bob 2.2s ease-in-out infinite; line-height: 1;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.35; }
+      50%       { transform: translateX(-50%) translateY(10px); opacity: 0.7; }
+    }
+
+    /* ── MAIN / SECTIONS ── */
+    main { background: var(--bg); overflow: hidden; }
+    .section { position: relative; padding: 120px 8%; }
+    .blob { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(70px); z-index: 0; }
+
+    /* ── GLASS CARD ── */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 52px 56px;
+      position: relative; z-index: 2;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      display: inline-block; font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 20px; position: relative; padding-bottom: 10px;
+    }
+    .section-label::after {
+      content: ''; display: block; position: absolute;
+      bottom: 0; left: 0; width: 28px; height: 2px;
+      background: var(--orange); opacity: 0.7;
+    }
+
+    /* ── CARD TYPOGRAPHY ── */
+    .glass-card h2 {
+      font-family: 'DM Serif Display', serif; font-weight: 400;
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem); color: #fff;
+      line-height: 1.2; margin-bottom: 20px; letter-spacing: -0.01em; text-wrap: balance;
+    }
+    .glass-card > p, .card-body { font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.72); line-height: 1.78; font-size: 1rem; max-width: 680px; }
+    .glass-card > p + p { margin-top: 14px; }
+
+    /* ── READ MORE ── */
+    .read-more {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: var(--teal); text-decoration: none;
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+      font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-top: 36px; transition: gap 0.25s ease;
+    }
+    .read-more:hover { gap: 20px; }
+    .rm-circle {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--teal); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+      transition: background 0.2s, transform 0.25s;
+    }
+    .read-more:hover .rm-circle { background: rgba(0,181,200,0.14); transform: rotate(45deg); }
+
+    /* ═══════════════════════════════════════
+       01 ABOUT — two-column + compare visual
+       ═══════════════════════════════════════ */
+    #about .two-col {
+      display: grid;
+      grid-template-columns: 55fr 42fr;
+      gap: 5%;
+      align-items: center;
+    }
+
+    /* Treatment Comparison Visual */
+    .compare-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .compare-panel {
+      padding: 24px 28px;
+      border-radius: 12px;
+    }
+    .compare-panel--before {
+      background: rgba(255, 82, 67, 0.434);
+      border: 1px solid rgb(200, 60, 50);
+      border-radius: 12px 12px 0 0;
+      border-bottom: none;
+    }
+    .compare-panel--after {
+      background: rgba(0, 180, 200, 0.434);
+      border: 1px solid rgb(0, 180, 200);
+      border-radius: 0 0 12px 12px;
+    }
+    .compare-panel-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .compare-panel--before .compare-panel-label { color: rgba(230, 100, 80, 0.9); }
+    .compare-panel--after  .compare-panel-label { color: var(--teal); }
+    .compare-vs-divider {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 5px; padding: 12px 28px;
+      background: rgba(10, 25, 60, 0.6);
+      border-left: 1px solid rgba(0,181,200,0.25);
+      border-right: 1px solid rgba(0,181,200,0.25);
+    }
+    .compare-vs-divider::before,
+    .compare-vs-divider::after { content: none; }
+    .vs-tick { width: 1px; height: 9px; background: rgba(255,255,255,0.12); }
+    .compare-vs-divider span {
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.76rem; color: rgba(255,255,255,0.27);
+      letter-spacing: 0.12em;
+    }
+    .vs-arrow-bounce {
+      display: flex; align-items: center; justify-content: center;
+      animation: bounce-down 1.9s ease-in-out infinite;
+    }
+    @keyframes bounce-down {
+      0%, 100% { transform: translateY(0); opacity: 0.38; }
+      50%       { transform: translateY(4px); opacity: 0.95; }
+    }
+
+    /* ── COMPARE SCROLL-REVEAL ── */
+    .compare-panel--before,
+    .compare-vs-divider,
+    .compare-panel--after { opacity: 0; transform: translateY(18px); }
+    .compare-panel--before { transition: opacity 0.6s ease, transform 0.6s ease; }
+    .compare-vs-divider    { transition: opacity 0.5s ease 0.28s, transform 0.5s ease 0.28s; }
+    .compare-panel--after  { transition: opacity 0.65s ease 0.5s, transform 0.65s ease 0.5s; }
+    .compare-panel--before .compare-row,
+    .compare-panel--after  .compare-row {
+      opacity: 0; transform: translateX(-10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .compare-panel--after .compare-row { transform: translateX(10px); }
+    .compare-visual.in-view .compare-panel--before { opacity: 1; transform: translateY(0); }
+    .compare-visual.in-view .compare-vs-divider    { opacity: 1; transform: translateY(0); }
+    .compare-visual.in-view .compare-panel--after  { opacity: 1; transform: translateY(0); }
+    .compare-visual.in-view .compare-panel--before .compare-row:nth-child(1) { opacity:1; transform:none; transition-delay:0.1s; }
+    .compare-visual.in-view .compare-panel--before .compare-row:nth-child(2) { opacity:1; transform:none; transition-delay:0.2s; }
+    .compare-visual.in-view .compare-panel--before .compare-row:nth-child(3) { opacity:1; transform:none; transition-delay:0.3s; }
+    .compare-visual.in-view .compare-panel--after  .compare-row:nth-child(1) { opacity:1; transform:none; transition-delay:0.63s; }
+    .compare-visual.in-view .compare-panel--after  .compare-row:nth-child(2) { opacity:1; transform:none; transition-delay:0.73s; }
+    .compare-visual.in-view .compare-panel--after  .compare-row:nth-child(3) { opacity:1; transform:none; transition-delay:0.83s; }
+    .compare-rows { display: flex; flex-direction: column; gap: 10px; }
+    .compare-row {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+    }
+    .compare-panel--before .compare-row { color: rgba(255,255,255,0.65); }
+    .compare-panel--after  .compare-row { color: rgba(255,255,255,0.82); }
+    .compare-icon {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .compare-panel--before .compare-icon { background: rgba(200,60,50,0.15); }
+    .compare-panel--after  .compare-icon { background: rgba(0,181,200,0.15); }
+    .compare-row-text strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+      margin-bottom: 1px;
+    }
+    .compare-row-text span {
+      font-size: 0.76rem;
+    }
+
+    /* ═══════════════════════════════════════
+       02 SCIENCE — mechanism, evidence, safety
+       ═══════════════════════════════════════ */
+
+    /* Sub-section labels within the science card */
+    .sub-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sub-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--glass-border);
+    }
+
+    /* Mechanism card */
+    .mechanism-card {
+      margin-bottom: 24px;
+    }
+    .mechanism-flow {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr 40px 1fr;
+      align-items: center;
+      gap: 0;
+      margin-top: 32px;
+    }
+    .mech-step {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(0,181,200,0.12);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .mech-step:hover { border-color: rgba(0,181,200,0.35); background: rgba(0,0,0,0.28); }
+    .mech-step--glow {
+      border-color: rgba(0,181,200,0.3);
+      box-shadow: 0 0 32px rgba(0,181,200,0.12), 0 0 64px rgba(0,181,200,0.06);
+    }
+    .mech-step--glow:hover { box-shadow: 0 0 48px rgba(0,181,200,0.2), 0 0 80px rgba(0,181,200,0.08); }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px;
+      background: rgba(0,181,200,0.15); border: 1px solid rgba(0,181,200,0.4);
+      border-radius: 50%;
+      font-family: 'DM Sans', sans-serif; font-size: 0.62rem; font-weight: 600;
+      color: var(--teal); letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .mech-svg-wrap {
+      width: 88px; height: 88px;
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mech-step--glow .mech-svg-wrap {
+      filter: drop-shadow(0 0 10px rgba(0,181,200,0.5));
+    }
+    .mech-step h4 {
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+      font-size: 0.88rem; color: #fff;
+      margin-bottom: 8px; line-height: 1.3;
+    }
+    .mech-step p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; color: rgba(255,255,255,0.6);
+      line-height: 1.55;
+    }
+    .no-vector-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(224,90,43,0.12); border: 1px solid rgba(224,90,43,0.3);
+      color: #e05a2b; padding: 3px 9px; border-radius: 4px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-top: 10px; margin-bottom: 0;
+    }
+    .mech-connector {
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(0,181,200,0.4); font-size: 1.2rem;
+    }
+    /* SVG arrow for connector */
+    .mech-connector svg { width: 24px; height: 24px; }
+
+    /* Science bottom row — evidence + safety */
+    .science-row {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Evidence card */
+    .nature-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3);
+      color: rgb(212,175,55); padding: 4px 12px; border-radius: 4px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* Bar chart */
+    .lyso-chart { margin-top: 24px; }
+    .chart-header {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; color: rgba(255,255,255,0.5);
+      margin-bottom: 12px;
+    }
+    .chart-area {
+      display: flex; align-items: flex-end; gap: 8px;
+      height: 200px;
+      padding: 0 0 0 36px; /* space for y-axis */
+      position: relative;
+    }
+    /* Y-axis gridlines via ::before */
+    .chart-area::before {
+      content: '';
+      position: absolute; top: 0; left: 36px; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 100% 25%, 100% 50%, 100% 75%, 100% 100%;
+      background-position: 0 0, 0 0, 0 0, 0 0;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+    /* Y-axis labels */
+    .chart-y {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      align-items: flex-end; padding: 0 6px 0 0;
+    }
+    .chart-y span {
+      font-family: 'DM Sans', sans-serif; font-size: 0.6rem;
+      color: rgba(255,255,255,0.3); line-height: 1;
+    }
+    .chart-cols {
+      display: flex; align-items: flex-end; gap: 16px;
+      flex: 1; height: 100%; position: relative; z-index: 1;
+    }
+    .chart-col {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; height: 100%; justify-content: flex-end; gap: 8px;
+    }
+    .cbar-wrap {
+      width: 100%; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; flex: 1; justify-content: flex-end;
+    }
+    .cbar-val {
+      font-family: 'DM Sans', sans-serif; font-size: 0.72rem;
+      font-weight: 600; color: #fff; line-height: 1;
+    }
+    .cbar-delta {
+      font-family: 'DM Sans', sans-serif; font-size: 0.65rem;
+      font-weight: 700; color: var(--teal);
+      background: rgba(0,181,200,0.15);
+      border: 1px solid rgba(0,181,200,0.3);
+      padding: 1px 6px; border-radius: 3px; line-height: 1.4;
+    }
+    .cbar {
+      width: 100%; height: 0;
+      border-radius: 5px 5px 0 0;
+      transition: height 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cbar.animate { height: var(--h); }
+    .cbar--red  { background: linear-gradient(to top, #7a1a1a, #b83232, #d94040); box-shadow: 0 -3px 18px rgba(180,50,50,0.35); }
+    .cbar--teal { background: linear-gradient(to top, #006070, #009eb0, #00b5c8); box-shadow: 0 -3px 18px rgba(0,181,200,0.35); }
+    .chart-x-label {
+      font-family: 'DM Sans', sans-serif; font-size: 0.7rem;
+      color: rgba(255,255,255,0.5); text-align: center; line-height: 1.4;
+    }
+    .chart-x-label strong { display: block; color: rgba(255,255,255,0.8); font-size: 0.75rem; font-weight: 600; }
+    .chart-caption {
+      font-family: 'DM Sans', sans-serif; font-size: 0.7rem;
+      color: rgba(255,255,255,0.35); margin-top: 10px;
+      text-align: center; letter-spacing: 0.02em;
+    }
+
+    /* Safety card */
+    .safety-items { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; }
+    .safety-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 18px;
+      background: rgba(0,0,0,0.2); border: 1px solid rgba(0,181,200,0.12);
+      border-radius: 10px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .safety-item:hover { border-color: rgba(0,181,200,0.35); background: rgba(0,0,0,0.28); }
+    .safety-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(0,181,200,0.1); border: 1px solid rgba(0,181,200,0.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .safety-text strong {
+      display: block; font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 600; color: #fff; margin-bottom: 2px;
+    }
+    .safety-text span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem; color: rgba(255,255,255,0.5);
+    }
+
+    /* NCT badge */
+    .nct-row {
+      margin-top: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nct-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,181,200,0.07); border: 1px solid rgba(0,181,200,0.18);
+      padding: 7px 14px; border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem; color: rgba(255,255,255,0.45);
+      letter-spacing: 0.04em;
+    }
+    .nct-tag strong { color: rgba(255,255,255,0.65); font-weight: 600; }
+
+    /* ── TEAM ── */
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .team-card {
+      padding: 36px 28px; border: 1px solid rgba(0,181,200,0.12);
+      border-radius: 12px; background: rgba(0,0,0,0.18);
+      text-align: center; transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    }
+    .team-card:hover { border-color: rgba(0,181,200,0.4); transform: translateY(-5px); background: rgba(0,0,0,0.25); }
+    .avatar {
+      width: 84px; height: 84px; border-radius: 50%;
+      background: rgba(0,181,200,0.15); border: 2px solid rgba(0,181,200,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--teal);
+      margin: 0 auto 20px;
+    }
+    .team-card h3 { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .team-role { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; color: var(--teal); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+    .team-card p { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+    /* ── SECTION DIVIDER ── */
+    .section-divider {
+      height: 1px; margin: 0 8%; position: relative; z-index: 2;
+      background: linear-gradient(to right, transparent, rgba(0,181,200,0.2) 30%, rgba(0,181,200,0.2) 70%, transparent);
+    }
+
+    /* ── TEAM TABS ── */
+    .team-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
+    .team-tab-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 9px 22px; border-radius: 50px;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .team-tab-btn:hover {
+      color: rgba(255,255,255,0.85);
+      background: rgba(0,181,200,0.07);
+      border-color: rgba(0,181,200,0.3);
+    }
+    .team-tab-btn.active {
+      color: #fff;
+      background: rgba(0,181,200,0.15);
+      border-color: rgba(0,181,200,0.45);
+    }
+    .team-tab-panel { display: none; }
+    .team-tab-panel.active { display: block; }
+
+    /* Ops grid — rows 1+2: 3 cards each, row 3: 2 centered */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px; margin-top: 32px;
+    }
+    .ops-grid .team-card { grid-column: span 2; }
+    .ops-grid .team-card:nth-child(7) { grid-column: 2 / span 2; }
+    .ops-grid .team-card:nth-child(8) { grid-column: 4 / span 2; }
+
+    /* Section-specific backgrounds */
+    #about   { 
+      background: 
+        linear-gradient(#c8daf0 , #80b8fd )
+    }
+    #science {
+      background:
+        linear-gradient(rgba(10, 22, 50, 0.68), rgba(10, 22, 50, 0.68)),
+        url('Paintedcells.png') center / cover no-repeat;
+    }
+    #team    { background: #d9eef8; }
+    #news    { background: #c8dcea; }
+
+    /* ── 04 NEWS ── */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative; z-index: 2;
+    }
+    .news-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 32px 28px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .news-card:hover { border-color: rgba(0,181,200,0.35); transform: translateY(-4px); }
+    .news-card-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .news-date { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; color: rgba(255,255,255,0.4); font-weight: 500; }
+    .news-tag {
+      font-family: 'DM Sans', sans-serif; font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--teal); background: rgba(0,181,200,0.1);
+      border: 1px solid rgba(0,181,200,0.25); padding: 2px 8px; border-radius: 4px;
+    }
+    .news-title {
+      font-family: 'DM Serif Display', serif; font-weight: 400;
+      font-size: 1.12rem; color: #fff; line-height: 1.35; flex: 1;
+    }
+    .news-excerpt {
+      font-family: 'DM Sans', sans-serif; font-size: 0.84rem;
+      color: rgba(255,255,255,0.58); line-height: 1.65;
+    }
+    .news-link {
+      font-family: 'DM Sans', sans-serif; font-size: 0.76rem; font-weight: 600;
+      color: var(--teal); text-decoration: none; letter-spacing: 0.04em;
+      margin-top: auto; display: inline-flex; align-items: center; gap: 6px;
+      transition: gap 0.2s;
+    }
+    .news-link:hover { gap: 10px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); padding: 44px 8%; border-top: 1px solid rgba(0,181,200,0.1); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .footer-wordmark { text-decoration: none; }
+    .footer-wordmark .wm-primary  { font-size: 1.15rem; opacity: 0.9; }
+    .footer-wordmark .wm-secondary { font-size: 0.52rem; letter-spacing: 0.2em; }
+    .footer-links { display: flex; gap: 32px; flex-wrap: wrap; }
+    .footer-links a { font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--teal); }
+    .footer-copy { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .mechanism-flow { grid-template-columns: 1fr 32px 1fr 32px 1fr; }
+      .science-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      #hamburger { display: block; }
+      #mobile-nav { display: flex; }
+      #about .two-col { grid-template-columns: 1fr; }
+      .mechanism-flow {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .mech-connector { transform: rotate(90deg); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .ops-grid { grid-template-columns: repeat(2, 1fr); }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .ops-grid .team-card,
+      .ops-grid .team-card:nth-child(7),
+      .ops-grid .team-card:nth-child(8) { grid-column: auto; }
+      .hero-content p { max-width: 85%; }
+      .glass-card { padding: 36px 32px; }
+    }
+    @media (max-width: 600px) {
+      .section { padding: 80px 5%; }
+      .glass-card { padding: 28px 22px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .ops-grid { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
+      .hero-content p { max-width: 95%; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .chart-area { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" aria-label="Main navigation">
+    <a href="#" class="nav-wordmark" aria-label="Glafabra Therapeutics home">
+      <span class="wm-primary">Glafabra</span>
+      <span class="wm-secondary">Therapeutics</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#science">Science</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button id="hamburger" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </nav>
+
+  <div id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#science">Science</a>
+    <a href="#team">Team</a>
+    <a href="#news">News</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Clinical-Stage · Rare Disease Cell Therapy</div>
+      <h1>
+        <span class="h1-white">Pioneering Gene Therapy for</span>
+        <span class="h1-teal">Lysosomal Storage Disorders</span>
+      </h1>
+      <p>Replacing the lifetime burden of biweekly enzyme infusions with a single, five-year outpatient treatment — powered by each patient's own corrected cells, without viral vectors.</p>
+      <a href="#science" class="hero-cta">Explore Live-cel™</a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">↓</div>
+  </section>
+
+  <main>
+
+    <!-- ════════════════════════
+         01  ABOUT
+         ════════════════════════ -->
+    <section id="about" class="section">
+
+      <!-- Geometric crystal-lattice overlay — fades top → nothing -->
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 1440 700" preserveAspectRatio="xMidYMin meet"
+           style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;">
+        <defs>
+          <linearGradient id="geo-fade-a" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="white" stop-opacity="1"/>
+            <stop offset="52%"  stop-color="white" stop-opacity="0.18"/>
+            <stop offset="82%"  stop-color="white" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="geo-mask-a">
+            <rect x="0" y="0" width="1440" height="700" fill="url(#geo-fade-a)"/>
+          </mask>
+        </defs>
+
+        <g mask="url(#geo-mask-a)" stroke="#4270a0" stroke-width="1.1" fill="none" opacity="0.28">
+
+          <!-- Hex A  center (172,132) r=138 -->
+          <polygon points="310,132 241,252 103,252 34,132 103,12 241,12"/>
+          <line x1="172" y1="132" x2="310" y2="132"/><line x1="172" y1="132" x2="241" y2="252"/>
+          <line x1="172" y1="132" x2="103" y2="252"/><line x1="172" y1="132" x2="34"  y2="132"/>
+          <line x1="172" y1="132" x2="103" y2="12"/> <line x1="172" y1="132" x2="241" y2="12"/>
+
+          <!-- Hex B  center (712,58) r=155 -->
+          <polygon points="867,58 789,192 634,192 557,58 634,-76 789,-76"/>
+          <line x1="712" y1="58" x2="867" y2="58"/>  <line x1="712" y1="58" x2="789" y2="192"/>
+          <line x1="712" y1="58" x2="634" y2="192"/> <line x1="712" y1="58" x2="557" y2="58"/>
+          <line x1="712" y1="58" x2="634" y2="-76"/> <line x1="712" y1="58" x2="789" y2="-76"/>
+
+          <!-- Hex C  center (1252,128) r=126 -->
+          <polygon points="1378,128 1315,237 1189,237 1126,128 1189,19 1315,19"/>
+          <line x1="1252" y1="128" x2="1378" y2="128"/><line x1="1252" y1="128" x2="1315" y2="237"/>
+          <line x1="1252" y1="128" x2="1189" y2="237"/><line x1="1252" y1="128" x2="1126" y2="128"/>
+          <line x1="1252" y1="128" x2="1189" y2="19"/> <line x1="1252" y1="128" x2="1315" y2="19"/>
+
+          <!-- Cross-connections -->
+          <line x1="310"  y1="132" x2="557"  y2="58"/>
+          <line x1="241"  y1="12"  x2="634"  y2="-76"/>
+          <line x1="241"  y1="252" x2="634"  y2="192"/>
+          <line x1="867"  y1="58"  x2="1126" y2="128"/>
+          <line x1="789"  y1="-76" x2="1189" y2="19"/>
+          <line x1="789"  y1="192" x2="1189" y2="237"/>
+
+          <!-- Accent diamonds -->
+          <polygon points="432,162 450,144 468,162 450,180"/>
+          <polygon points="1010,82 1026,66 1042,82 1026,98"/>
+          <polygon points="145,305 161,289 177,305 161,321"/>
+          <polygon points="795,252 811,236 827,252 811,268"/>
+
+          <!-- Node circles -->
+          <circle cx="172"  cy="132" r="5.5" fill="rgba(66,112,160,0.22)"/>
+          <circle cx="310"  cy="132" r="3.5" fill="rgba(66,112,160,0.12)"/>
+          <circle cx="103"  cy="252" r="3"/>
+          <circle cx="241"  cy="12"  r="2.5"/>
+          <circle cx="712"  cy="58"  r="6"   fill="rgba(66,112,160,0.22)"/>
+          <circle cx="867"  cy="58"  r="3.5" fill="rgba(66,112,160,0.12)"/>
+          <circle cx="557"  cy="58"  r="3.5"/>
+          <circle cx="634"  cy="192" r="3"/>
+          <circle cx="1252" cy="128" r="5.5" fill="rgba(66,112,160,0.22)"/>
+          <circle cx="1126" cy="128" r="3.5"/>
+          <circle cx="1315" cy="237" r="3"/>
+
+
+          <!-- Edge extensions off screen -->
+          <line x1="34"   y1="132" x2="-55"  y2="88"/>
+          <line x1="103"  y1="252" x2="-30"  y2="272"/>
+          <line x1="1378" y1="128" x2="1490" y2="98"/>
+          <line x1="1315" y1="19"  x2="1470" y2="-18"/>
+
+        </g>
+      </svg>
+
+      <div class="blob" style="width:520px;height:520px;background:radial-gradient(circle,rgba(0,181,200,0.22),transparent 70%);top:-120px;right:-80px;"></div>
+      <div class="blob" style="width:300px;height:300px;background:radial-gradient(circle,rgba(26,58,107,0.45),transparent 70%);bottom:20px;left:-60px;"></div>
+
+      <div class="two-col">
+        <!-- Company overview card -->
+        <div class="glass-card">
+          <div class="section-label">01 About</div>
+          <h2>Redefining Care for Lysosomal Storage Disorders</h2>
+          <p>Glafabra Therapeutics is a clinical-stage biotechnology company dedicated to transforming the lives of patients with rare lysosomal storage disorders. Our lead candidate, Live-cel™ (GT-GLA-S03), is a cell-based gene therapy designed to replace the "lifetime sentence" of biweekly hospital infusions with a single, five-year outpatient treatment.</p>
+          <p>By harnessing each patient's own corrected hematopoietic stem cells to restore missing enzymes, Live-cel™ delivers durable relief without the immune risks of AAV-based approaches — and remains repeatable and redosable as needed. Our pipeline is expanding to address Pompe and Gaucher diseases.</p>
+          <a href="#science" class="read-more">
+            <span class="rm-circle">↗</span>
+            Explore the Platform
+          </a>
+        </div>
+
+        <!-- Before / After treatment comparison -->
+        <div class="compare-visual" aria-label="Treatment comparison: ERT versus Live-cel™">
+
+          <div class="compare-panel compare-panel--before">
+            <div class="compare-panel-label">Enzyme Replacement Therapy</div>
+            <div class="compare-rows">
+              <div class="compare-row">
+                <div class="compare-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(220,80,60,0.8)" stroke-width="2" stroke-linecap="round">
+                    <rect x="8" y="2" width="8" height="4" rx="1"/><path d="M12 6v14"/><path d="M8 10h8"/>
+                  </svg>
+                </div>
+                <div class="compare-row-text">
+                  <strong>Infusion every 2 weeks</strong>
+                  <span>26 hospital visits per year</span>
+                </div>
+              </div>
+              <div class="compare-row">
+                <div class="compare-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(220,80,60,0.8)" stroke-width="2" stroke-linecap="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </div>
+                <div class="compare-row-text">
+                  <strong>Lifelong commitment</strong>
+                  <span>Treatment stops — disease returns</span>
+                </div>
+              </div>
+              <div class="compare-row">
+                <div class="compare-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(220,80,60,0.8)" stroke-width="2" stroke-linecap="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                </div>
+                <div class="compare-row-text">
+                  <strong>Hospital-based only</strong>
+                  <span>High patient burden, 4–6 hr sessions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-vs-divider" aria-hidden="true">
+            <div class="vs-tick"></div>
+            <span>replaced by</span>
+            <div class="vs-arrow-bounce">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00b5c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+              </svg>
+            </div>
+            <div class="vs-tick"></div>
+          </div>
+
+          <div class="compare-panel compare-panel--after">
+            <div class="compare-panel-label">Live-cel™ GT-GLA-S03</div>
+            <div class="compare-rows">
+              <div class="compare-row">
+                <div class="compare-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00b5c8" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div class="compare-row-text">
+                  <strong>Single outpatient procedure</strong>
+                  <span>Five-year protection from one treatment</span>
+                </div>
+              </div>
+              <div class="compare-row">
+                <div class="compare-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00b5c8" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+                  </svg>
+                </div>
+                <div class="compare-row-text">
+                  <strong>No viral vector</strong>
+                  <span>Eliminates AAV immune risks entirely</span>
+                </div>
+              </div>
+              <div class="compare-row">
+                <div class="compare-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00b5c8" stroke-width="2" stroke-linecap="round">
+                    <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/>
+                  </svg>
+                </div>
+                <div class="compare-row-text">
+                  <strong>Repeatable &amp; redosable</strong>
+                  <span>Can be re-administered as needed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ════════════════════════
+         02  SCIENCE
+         ════════════════════════ -->
+    <section id="science" class="section">
+      <div class="blob" style="width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,181,200,0.15),transparent 70%);top:80px;left:-200px;"></div>
+      <div class="blob" style="width:300px;height:300px;background:radial-gradient(circle,rgba(26,58,107,0.4),transparent 70%);bottom:100px;right:-60px;"></div>
+
+      <!-- Section header (outside cards) -->
+      <div style="position:relative;z-index:2;margin-bottom:28px;">
+        <div class="section-label">02 Science</div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.9rem,3.2vw,2.75rem);color:#fff;line-height:1.2;letter-spacing:-0.01em;max-width:600px;">The Science Behind Live-cel™</h2>
+      </div>
+
+      <!-- ── MECHANISM ── -->
+      <div class="glass-card mechanism-card">
+        <div class="sub-label">Ex Vivo Mechanism</div>
+        <p style="font-family:'DM Sans',sans-serif;color:rgba(255,255,255,0.65);font-size:0.9rem;max-width:580px;line-height:1.7;">
+          Live-cel™ corrects a patient's own hematopoietic stem cells outside the body, then reinfuses them to become a permanent, enzyme-producing population — with no viral vector required.
+        </p>
+
+        <div class="mechanism-flow">
+
+          <!-- Step 1: Collection -->
+          <div class="mech-step">
+            <div class="step-num">01</div>
+            <div class="mech-svg-wrap">
+              <svg viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer membrane -->
+                <circle cx="50" cy="50" r="44" fill="rgba(0,181,200,0.04)" stroke="rgba(0,181,200,0.35)" stroke-width="1" stroke-dasharray="5,3"/>
+                <!-- Cell body -->
+                <circle cx="50" cy="50" r="30" fill="rgba(0,181,200,0.1)" stroke="#00b5c8" stroke-width="1.5"/>
+                <!-- Organelles -->
+                <circle cx="42" cy="44" r="4" fill="rgba(0,181,200,0.2)" stroke="rgba(0,181,200,0.5)" stroke-width="1"/>
+                <circle cx="60" cy="56" r="3" fill="rgba(0,181,200,0.2)" stroke="rgba(0,181,200,0.5)" stroke-width="1"/>
+                <!-- Nucleus -->
+                <circle cx="50" cy="50" r="12" fill="rgba(0,181,200,0.28)" stroke="#00b5c8" stroke-width="1.2"/>
+                <text x="50" y="54" text-anchor="middle" fill="#00b5c8" font-size="8" font-family="DM Sans,sans-serif" font-weight="600">HSC</text>
+              </svg>
+            </div>
+            <h4>Cell Harvesting</h4>
+            <p>Patient's hematopoietic stem cells collected via apheresis and isolated for ex vivo processing</p>
+          </div>
+
+          <!-- Connector -->
+          <div class="mech-connector" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </div>
+
+          <!-- Step 2: Gene Modification -->
+          <div class="mech-step">
+            <div class="step-num">02</div>
+            <div class="mech-svg-wrap">
+              <svg viewBox="0 0 110 100" width="97" height="88" xmlns="http://www.w3.org/2000/svg">
+                <!-- Cell body -->
+                <circle cx="40" cy="50" r="30" fill="rgba(0,181,200,0.1)" stroke="#00b5c8" stroke-width="1.5"/>
+                <!-- Nucleus -->
+                <circle cx="40" cy="50" r="12" fill="rgba(0,181,200,0.28)" stroke="#00b5c8" stroke-width="1.2"/>
+                <!-- GLA gene double helix -->
+                <path d="M76,18 Q88,28 76,38 Q64,48 76,58 Q88,68 76,78 Q64,88 76,98" stroke="#00b5c8" fill="none" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+                <path d="M84,22 Q72,32 84,42 Q96,52 84,62 Q72,72 84,82 Q96,92 84,98" stroke="rgba(0,181,200,0.45)" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Cross-strands -->
+                <line x1="76" y1="28" x2="84" y2="32" stroke="rgba(0,181,200,0.5)" stroke-width="1"/>
+                <line x1="76" y1="48" x2="84" y2="52" stroke="rgba(0,181,200,0.5)" stroke-width="1"/>
+                <line x1="76" y1="68" x2="84" y2="72" stroke="rgba(0,181,200,0.5)" stroke-width="1"/>
+                <!-- GLA label -->
+                <rect x="70" y="4" width="26" height="13" rx="3" fill="rgba(0,181,200,0.15)" stroke="rgba(0,181,200,0.4)" stroke-width="1"/>
+                <text x="83" y="14" text-anchor="middle" fill="#00b5c8" font-size="7.5" font-family="DM Sans,sans-serif" font-weight="600">GLA Gene</text>
+                <!-- Arrow into cell -->
+                <path d="M68,50 L57,50" stroke="#00b5c8" fill="none" stroke-width="1.5"/>
+                <polygon points="57,50 63,47 63,53" fill="#00b5c8"/>
+              </svg>
+            </div>
+            <h4>Ex Vivo Gene Correction</h4>
+            <p>GLA gene delivered directly into stem cells — no viral vector used at any stage of the process</p>
+            <div class="no-vector-badge">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
+              No Viral Vector
+            </div>
+          </div>
+
+          <!-- Connector -->
+          <div class="mech-connector" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </div>
+
+          <!-- Step 3: Enzyme Secretion — glowing -->
+          <div class="mech-step mech-step--glow">
+            <div class="step-num">03</div>
+            <div class="mech-svg-wrap">
+              <svg viewBox="0 0 100 100" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer glow rings -->
+                <circle cx="50" cy="50" r="48" fill="rgba(0,181,200,0.03)"/>
+                <circle cx="50" cy="50" r="42" fill="rgba(0,181,200,0.05)"/>
+                <!-- Enzyme secretion rays (dashed) -->
+                <line x1="50" y1="26" x2="50" y2="10" stroke="rgba(0,181,200,0.55)" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                <line x1="36" y1="32" x2="22" y2="18" stroke="rgba(0,181,200,0.55)" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                <line x1="64" y1="32" x2="78" y2="18" stroke="rgba(0,181,200,0.55)" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                <line x1="26" y1="50" x2="10" y2="50" stroke="rgba(0,181,200,0.55)" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                <line x1="74" y1="50" x2="90" y2="50" stroke="rgba(0,181,200,0.55)" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                <line x1="36" y1="68" x2="22" y2="82" stroke="rgba(0,181,200,0.55)" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                <line x1="64" y1="68" x2="78" y2="82" stroke="rgba(0,181,200,0.55)" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                <line x1="50" y1="74" x2="50" y2="90" stroke="rgba(0,181,200,0.55)" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+                <!-- Surrounding healed cells (glowing) -->
+                <circle cx="50" cy="8"  r="7" fill="rgba(0,181,200,0.22)" stroke="rgba(0,181,200,0.8)" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="7" fill="rgba(0,181,200,0.22)" stroke="rgba(0,181,200,0.8)" stroke-width="1.5"/>
+                <circle cx="80" cy="20" r="7" fill="rgba(0,181,200,0.22)" stroke="rgba(0,181,200,0.8)" stroke-width="1.5"/>
+                <circle cx="8"  cy="50" r="7" fill="rgba(0,181,200,0.22)" stroke="rgba(0,181,200,0.8)" stroke-width="1.5"/>
+                <circle cx="92" cy="50" r="7" fill="rgba(0,181,200,0.22)" stroke="rgba(0,181,200,0.8)" stroke-width="1.5"/>
+                <circle cx="20" cy="80" r="7" fill="rgba(0,181,200,0.22)" stroke="rgba(0,181,200,0.8)" stroke-width="1.5"/>
+                <circle cx="80" cy="80" r="7" fill="rgba(0,181,200,0.22)" stroke="rgba(0,181,200,0.8)" stroke-width="1.5"/>
+                <circle cx="50" cy="92" r="7" fill="rgba(0,181,200,0.22)" stroke="rgba(0,181,200,0.8)" stroke-width="1.5"/>
+                <!-- Corrected central cell -->
+                <circle cx="50" cy="50" r="22" fill="rgba(0,181,200,0.28)" stroke="#00b5c8" stroke-width="2"/>
+                <circle cx="50" cy="50" r="12" fill="rgba(0,181,200,0.55)"/>
+                <!-- Checkmark -->
+                <path d="M44,50 L48,54 L56,46" stroke="#fff" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>Enzyme Secretion &amp; Healing</h4>
+            <p>Corrected cells engraft and continuously secrete α-Gal A, restoring enzyme activity in surrounding tissue</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── EVIDENCE + SAFETY ROW ── -->
+      <div class="science-row">
+
+        <!-- Evidence card -->
+        <div class="glass-card">
+          <div class="sub-label">Clinical Evidence</div>
+          <div class="nature-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Published in Nature Medicine
+          </div>
+          <h2 style="font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:6px;">48% Reduction in Lyso-Gb3</h2>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);max-width:none;margin-bottom:0;">Plasma lyso-Gb3 vs. pre-treatment baseline (no ERT comparator)</p>
+
+          <div class="lyso-chart">
+            <div class="chart-area">
+              <!-- Y-axis labels -->
+              <div class="chart-y" aria-hidden="true">
+                <span>100%</span>
+                <span>75%</span>
+                <span>50%</span>
+                <span>25%</span>
+                <span>0</span>
+              </div>
+              <!-- Bars -->
+              <div class="chart-cols">
+                <div class="chart-col">
+                  <div class="cbar-wrap">
+                    <div class="cbar-val">100%</div>
+                    <div class="cbar cbar--red" style="--h:82%" aria-label="No ERT baseline 100%"></div>
+                  </div>
+                  <div class="chart-x-label"><strong>No ERT</strong>Baseline</div>
+                </div>
+                <div class="chart-col">
+                  <div class="cbar-wrap">
+                    <div class="cbar-val">74%</div>
+                    <div class="cbar cbar--teal" style="--h:61%" aria-label="Year 1: 74% of baseline"></div>
+                  </div>
+                  <div class="chart-x-label"><strong>Year 1</strong>−26%</div>
+                </div>
+                <div class="chart-col">
+                  <div class="cbar-wrap">
+                    <div class="cbar-delta">−48%</div>
+                    <div class="cbar-val">52%</div>
+                    <div class="cbar cbar--teal" style="--h:43%" aria-label="Year 5: 52% of baseline, 48% reduction"></div>
+                  </div>
+                  <div class="chart-x-label"><strong>Year 5</strong>−48%</div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-caption">Plasma lyso-Gb3 (% of pre-treatment baseline) · Year 5 data</div>
+          </div>
+        </div>
+
+        <!-- Safety card -->
+        <div class="glass-card">
+          <div class="sub-label">Safety Profile</div>
+          <h2 style="font-size:clamp(1.5rem,2.2vw,1.9rem);margin-bottom:6px;">Exceptional Tolerability</h2>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);max-width:none;margin-bottom:20px;">Maintained through Year 5 across all treated patients</p>
+
+          <div class="safety-items">
+
+            <div class="safety-item">
+              <div class="safety-icon" aria-hidden="true">
+                <!-- Heart EKG -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00b5c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" opacity="0.4"/>
+                  <polyline points="2 13 6 13 8 9 10 17 12 13 14 13"/>
+                </svg>
+              </div>
+              <div class="safety-text">
+                <strong>Stable Cardiac Function</strong>
+                <span>No clinically significant changes in LV mass or ejection fraction through Year 5</span>
+              </div>
+            </div>
+
+            <div class="safety-item">
+              <div class="safety-icon" aria-hidden="true">
+                <!-- Kidney (bean shape) -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00b5c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2C8.5 2 6 5 6 8.5c0 2 .8 4 2.2 5.5.9 1 1.8 2 1.8 4 0 1.1.9 2 2 2s2-.9 2-2c0-2 .9-3 1.8-4C17.2 12.5 18 10.5 18 8.5 18 5 15.5 2 12 2z"/>
+                  <line x1="12" y1="10" x2="12" y2="14" opacity="0.5"/>
+                </svg>
+              </div>
+              <div class="safety-text">
+                <strong>Stable Renal Function</strong>
+                <span>eGFR and proteinuria maintained within normal limits across all follow-up visits</span>
+              </div>
+            </div>
+
+            <div class="safety-item">
+              <div class="safety-icon" aria-hidden="true">
+                <!-- Shield check -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00b5c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <polyline points="9 12 11 14 15 10"/>
+                </svg>
+              </div>
+              <div class="safety-text">
+                <strong>Zero Product-Related SAEs</strong>
+                <span>No serious adverse events attributable to Live-cel™ in any treated patient</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Clinical trial ID -->
+          <div class="nct-row">
+            <div class="nct-tag">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Clinical trial ID: <strong>NCT02800070</strong>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /science-row -->
+
+    </section>
+
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ════════════════════════
+         03  TEAM
+         ════════════════════════ -->
+    <section id="team" class="section">
+      <div class="blob" style="width:440px;height:440px;background:radial-gradient(circle,rgba(0,181,200,0.16),transparent 70%);top:-60px;right:-60px;"></div>
+      <div class="blob" style="width:340px;height:340px;background:radial-gradient(circle,rgba(26,58,107,0.45),transparent 70%);bottom:-80px;left:-60px;"></div>
+
+      <svg id="mol-team" viewBox="0 0 1000 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+           style="position:absolute;top:50%;left:0;width:100%;height:auto;opacity:0.09;pointer-events:none;z-index:0;">
+        <g stroke="#00b5c8" fill="none" stroke-width="1.2">
+          <polyline points="0,140 80,80 160,120 240,60 340,110 440,50 540,100 640,40 740,100 840,55 940,90 1000,70"/>
+          <line x1="80"  y1="80"  x2="80"  y2="200"/><line x1="240" y1="60"  x2="240" y2="185"/>
+          <line x1="440" y1="50"  x2="440" y2="175"/><line x1="640" y1="40"  x2="640" y2="168"/>
+          <line x1="840" y1="55"  x2="840" y2="182"/>
+          <line x1="80"  y1="200" x2="160" y2="240"/><line x1="240" y1="185" x2="340" y2="220"/>
+          <line x1="440" y1="175" x2="540" y2="210"/><line x1="640" y1="168" x2="740" y2="200"/>
+          <line x1="840" y1="182" x2="940" y2="210"/>
+          <circle cx="80"  cy="80"  r="7"/><circle cx="240" cy="60"  r="7"/>
+          <circle cx="440" cy="50"  r="7"/><circle cx="640" cy="40"  r="7"/><circle cx="840" cy="55"  r="7"/>
+          <circle cx="80"  cy="200" r="5"/><circle cx="240" cy="185" r="5"/>
+          <circle cx="440" cy="175" r="5"/><circle cx="640" cy="168" r="5"/><circle cx="840" cy="182" r="5"/>
+          <circle cx="160" cy="240" r="4"/><circle cx="340" cy="220" r="4"/>
+          <circle cx="540" cy="210" r="4"/><circle cx="740" cy="200" r="4"/><circle cx="940" cy="210" r="4"/>
+        </g>
+      </svg>
+
+      <div class="glass-card" style="position:relative;z-index:2;">
+        <div class="section-label">03 Team</div>
+        <h2>Leadership &amp; Advisors</h2>
+        <p class="card-body">Our team unites scientific visionaries, experienced operators, and clinical leaders who have built programs from bench to bedside across the world’s leading biotechnology institutions.</p>
+
+        <!-- Tab switcher -->
+        <div class="team-tabs" role="tablist" aria-label="Team groups">
+          <button class="team-tab-btn active" role="tab" aria-selected="true"  aria-controls="tab-ops"      data-tab="tab-ops">Operations</button>
+          <button class="team-tab-btn"        role="tab" aria-selected="false" aria-controls="tab-founding" data-tab="tab-founding">Founding Team</button>
+          <button class="team-tab-btn"        role="tab" aria-selected="false" aria-controls="tab-advisory" data-tab="tab-advisory">Advisory Board</button>
+        </div>
+
+        <!-- ── OPERATIONS (default) ── -->
+        <div class="team-tab-panel active" id="tab-ops" role="tabpanel">
+          <div class="ops-grid">
+            <div class="team-card">
+              <div class="avatar">CH</div>
+              <h3>Chris Hopkins, PhD</h3>
+              <div class="team-role">Chief Executive Officer</div>
+              <p>Chris Hopkins, PhD, MBA, is a serial biotech founder and geneticist with over 20 years of experience in gene therapy and a proven track record of successful startup exits. He has raised more than $12 million in venture and non-dilutive funding, authored 20+ patents, and scaled commercial operations that generated over $10 million in market revenue.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">EW</div>
+              <h3>Elizabeth Wagner, MS</h3>
+              <div class="team-role">Chief Operations Officer</div>
+              <p>Elizabeth Wagner, MBA, MS, is a life science leader with 18 years of experience at Genzyme and Genentech, working on Fabry Disease treatment Fabrazyme. As former COO of Constant Therapeutics, she advanced three assets into Phase 2 and specializes in lysosomal storage disease operations.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">SN</div>
+              <h3>Sidney Norton, MBA</h3>
+              <div class="team-role">Chief Medical Officer</div>
+              <p>Sidney Norton, MBA, is a healthcare finance executive with 25 years of experience across the private, public, and non-profit sectors. Currently the CFO of Primary Children’s Hospital, he has held senior leadership roles at Cincinnati Children’s and Eli Lilly, and previously served as the CFO for Indiana’s Family and Social Service Administration.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">DC</div>
+              <h3>David Chen, M.B.A.</h3>
+              <div class="team-role">VP Clinical Operations</div>
+              <p>Previously Director of Clinical Operations at BioMarin Pharmaceutical, overseeing global trial execution for rare metabolic disease programs across 14 countries and three IND filings.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">ES</div>
+              <h3>Elena Sokolova, Ph.D.</h3>
+              <div class="team-role">VP Regulatory Affairs</div>
+              <p>Over 15 years of global regulatory strategy in cell and gene therapy; led successful IND filings across the FDA, EMA, and PMDA for advanced therapy medicinal products.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">TB</div>
+              <h3>Thomas Brennan, M.B.A.</h3>
+              <div class="team-role">VP Business Development</div>
+              <p>Structured strategic alliances and licensing deals totaling over $400M across rare disease and gene therapy; previously head of corporate development at bluebird bio.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">PN</div>
+              <h3>Priya Nair, M.S.</h3>
+              <div class="team-role">Director of Finance &amp; Strategy</div>
+              <p>Leads financial planning, investor relations, and grant strategy; previously managed a $180M rare disease R&amp;D portfolio at Sanofi Genzyme and secured four NIH SBIR awards.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">LM</div>
+              <h3>Lena Müller, Ph.D.</h3>
+              <div class="team-role">VP Manufacturing &amp; CMC</div>
+              <p>Expert in GMP-compliant HSC manufacturing process development and scale-up; oversaw CMC strategy for two approved ATMPs during her tenure at Cellex and Miltenyi Biotec.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── FOUNDING TEAM ── -->
+        <div class="team-tab-panel" id="tab-founding" role="tabpanel">
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="avatar">RV</div>
+              <h3>Robert Vance, Ph.D.</h3>
+              <div class="team-role">Co-Founder &amp; Chairman</div>
+              <p>Conceived the Live-cel™ platform following 15 years of lysosomal biology research at UCSF; former director of the Center for Rare Disease Genomics and author of 90+ peer-reviewed publications.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">JL</div>
+              <h3>Julia Lim, Ph.D.</h3>
+              <div class="team-role">Scientific Co-Founder</div>
+              <p>Co-inventor of the non-viral gene delivery technology underlying Live-cel™; published over 60 peer-reviewed articles in Nature, Cell, and Science on hematopoietic stem cell engineering.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">MO</div>
+              <h3>Marcus Osei</h3>
+              <div class="team-role">Co-Founder</div>
+              <p>Serial entrepreneur with three successful biotech exits; brings deep expertise in rare disease commercialization strategy and patient advocacy network development across North America and Europe.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ADVISORY BOARD ── -->
+        <div class="team-tab-panel" id="tab-advisory" role="tabpanel">
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="avatar">AF</div>
+              <h3>Prof. Anne Fischer, M.D.</h3>
+              <div class="team-role">Scientific Advisor</div>
+              <p>Internationally recognized authority on lysosomal storage disorders; professor of metabolic medicine at Johns Hopkins and principal investigator on four active NIH-funded LSD research programs.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">SO</div>
+              <h3>Dr. Samuel Osei, Ph.D.</h3>
+              <div class="team-role">Gene Therapy Advisor</div>
+              <p>Former Head of Gene Therapy Research at Novartis and advisory board member to the European Society of Gene and Cell Therapy, with deep expertise in non-viral ex vivo HSC modification.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">CP</div>
+              <h3>Dr. Christina Park, M.D., Ph.D.</h3>
+              <div class="team-role">Clinical Development Advisor</div>
+              <p>Clinical trialist and regulatory strategist who has designed and executed Phase I–III trials for six rare disease products, including two with FDA Breakthrough Therapy designation.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">DM</div>
+              <h3>Prof. David Müller, M.D.</h3>
+              <div class="team-role">Cardiology Advisor</div>
+              <p>Leading cardiologist specializing in Fabry disease-associated cardiomyopathy; professor at the Charité – Universitätsmedizin Berlin and author of the 2019 ESC Fabry cardiomyopathy guidelines.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">RK</div>
+              <h3>Dr. Rina Kapoor, Ph.D.</h3>
+              <div class="team-role">Translational Medicine Advisor</div>
+              <p>Bridges bench science and clinical endpoints in rare metabolic disease; former VP of Translational Research at Ultragenyx and co-developer of two lysosomal enzyme biomarker assay panels.</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">JF</div>
+              <h3>Dr. Jacques Fontaine, M.D.</h3>
+              <div class="team-role">Market Access Advisor</div>
+              <p>Advises on reimbursement strategy and health economics for ultra-rare therapies in the EU and US; previously led HEOR at Shire Rare Diseases through three successful payer submissions.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- ════════════════════════
+         04  NEWS
+         ════════════════════════ -->
+    <section id="news" class="section">
+      <div class="blob" style="width:480px;height:360px;background:radial-gradient(ellipse,rgba(0,181,200,0.13),transparent 70%);top:80px;right:-120px;"></div>
+      <div class="blob" style="width:300px;height:300px;background:radial-gradient(circle,rgba(26,58,107,0.38),transparent 70%);bottom:60px;left:-60px;"></div>
+
+      <!-- Section header -->
+      <div style="position:relative;z-index:2;margin-bottom:36px;">
+        <div class="section-label">04 News</div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.9rem,3.2vw,2.75rem);color:#1a3a6b;line-height:1.2;letter-spacing:-0.01em;max-width:600px;margin-bottom:12px;">Latest Press Releases</h2>
+        <p style="font-family:'DM Sans',sans-serif;font-size:1rem;color:rgba(26,58,107,0.62);max-width:520px;line-height:1.7;">Check out the latest press releases from Glafabra Therapeutics.</p>
+      </div>
+
+      <div class="news-grid">
+
+        <article class="news-card">
+          <div class="news-card-meta">
+            <span class="news-date">January 9, 2026</span>
+            <span class="news-tag">Corporate</span>
+          </div>
+          <h3 class="news-title">Rogue Funds Leads Glafabra&#8217;s Pre-Seed Round, Advancing Plans for U.S. IND and 2027 Clinical Trial</h3>
+          <p class="news-excerpt">The lead commitment by Rogue Funds brings Glafabra past 75% of its $1M pre-seed target, funding Orphan Drug Designation, an FDA INTERACT meeting, and CMC development for the U.S. clinical program.</p>
+          <a href="press-release/2026-rogue-funds-preseed.html" class="news-link">Read Press Release &#8594;</a>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card-meta">
+            <span class="news-date">March 12, 2025</span>
+            <span class="news-tag">Clinical Data</span>
+          </div>
+          <h3 class="news-title">Five-Year Live-cel&#8482; Data Published in Nature Medicine, Confirming 48% Lyso-Gb3 Reduction</h3>
+          <p class="news-excerpt">Long-term efficacy and safety data from the Phase&nbsp;I/II study of GT-GLA-S03 demonstrate sustained biomarker reduction and stable cardiac and renal function through Year&nbsp;5, with no product-related SAEs.</p>
+          <a href="press-release/2025-nature-medicine.html" class="news-link">Read Press Release &#8594;</a>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card-meta">
+            <span class="news-date">December 4, 2024</span>
+            <span class="news-tag">Corporate</span>
+          </div>
+          <h3 class="news-title">Glafabra Therapeutics Closes $58M Series&nbsp;B to Advance Live-cel&#8482; Into Pivotal Trial</h3>
+          <p class="news-excerpt">The oversubscribed round, led by OrbiMed Advisors, will fund the Phase&nbsp;III RESTORE pivotal trial, manufacturing scale-up, and advancement of the Pompe disease program into IND-enabling studies.</p>
+          <a href="press-release/2024-series-b-funding.html" class="news-link">Read Press Release &#8594;</a>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card-meta">
+            <span class="news-date">August 19, 2024</span>
+            <span class="news-tag">Regulatory</span>
+          </div>
+          <h3 class="news-title">FDA Grants Rare Pediatric Disease Designation to Live-cel&#8482; (GT-GLA-S03) for Fabry Disease</h3>
+          <p class="news-excerpt">The designation recognizes the significant unmet need in pediatric Fabry disease and opens a pathway toward a Priority Review Voucher upon potential FDA approval of Live-cel&#8482;.</p>
+          <a href="press-release/2024-fda-rpd-designation.html" class="news-link">Read Press Release &#8594;</a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <a href="#" class="nav-wordmark footer-wordmark" aria-label="Glafabra Therapeutics home">
+        <span class="wm-primary">Glafabra</span>
+        <span class="wm-secondary">Therapeutics</span>
+      </a>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#science">Science</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="mailto:info@glafabra.com">info@glafabra.com</a></li>
+      </ul>
+      <span class="footer-copy">&copy; 2025 Glafabra Therapeutics. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+  <script>
+    /* ── Vanta WAVES ── */
+    (function () {
+      const hero = document.getElementById('hero');
+      const probe = document.createElement('canvas');
+      const gl = probe.getContext('webgl') || probe.getContext('experimental-webgl');
+      if (gl && typeof VANTA !== 'undefined' && VANTA.WAVES) {
+        try {
+          VANTA.WAVES({ el: '#hero', mouseControls: true, touchControls: true, gyroControls: false, minHeight: 200, minWidth: 200, scale: 1, scaleMobile: 1, color: 0x0a2a4a, shininess: 30, waveHeight: 15, waveSpeed: 0.5, zoom: 0.9 });
+          hero.classList.add('vanta-live');
+        } catch (e) {
+          const c = hero.querySelector('canvas');
+          if (c) c.remove();
+        }
+      }
+    })();
+
+    /* ── Navbar scroll ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+
+    /* ── Hamburger ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.textContent = open ? '✕' : '☰';
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        hamburger.textContent = '☰';
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ── Compare visual reveal ── */
+    (function() {
+      const cv = document.querySelector('.compare-visual');
+      if (!cv) return;
+      if (!('IntersectionObserver' in window)) { cv.classList.add('in-view'); return; }
+      const cio = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); cio.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      cio.observe(cv);
+    })();
+
+    /* ── Bar chart — animate on first scroll into view ── */
+    const bars = document.querySelectorAll('.cbar');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('animate'), i * 180);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      bars.forEach(b => io.observe(b));
+    } else {
+      bars.forEach(b => b.classList.add('animate'));
+    }
+
+    /* ── Team tabs ── */
+    document.querySelectorAll('.team-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.team-tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+        document.querySelectorAll('.team-tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected','true');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    /* ── Parallax on team molecular art ── */
+    const molTeam = document.getElementById('mol-team');
+    window.addEventListener('scroll', () => {
+      if (molTeam) molTeam.style.transform = `translateY(calc(-50% + ${window.scrollY * -0.03}px))`;
+    }, { passive: true });
+  </script>
+</body>
+</html>
